@@ -36,6 +36,10 @@ type model struct {
 	err         error
 }
 
+var (
+	borderStyle = lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).Padding(1, 2).BorderForeground(lipgloss.Color("69"))
+)
+
 func initialModel() model {
 	ta := textarea.New()
 	ta.Placeholder = "Send a message..."
@@ -114,6 +118,6 @@ func (m model) View() string {
 		"%s%s%s",
 		m.viewport.View(),
 		gap,
-		m.textarea.View(),
+		borderStyle.Render(m.textarea.View()),
 	)
 }
